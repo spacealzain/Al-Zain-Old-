@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الزين | Al-Zain</title>
+
+  <!-- Favicon Light & Dark -->
+  <link rel="icon" type="image/png" href="White48.png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="Black48.png" media="(prefers-color-scheme: light)">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Fonts: Cairo for Arabic, Inter for English/Numbers -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Cairo:wght@200..1000&display=swap');
+  </style>
+
+  <style>
+    /* ------------------------------------- */
+    /* Root Variables & Global Reset         */
+    /* ------------------------------------- */
+    * { box-sizing: border-box; margin:0; padding:0; }
+    
+    :root {
+      --bg: #f7f7f7;
+      --text: #222;
+      --accent: #0066ff; /* Blue accent */
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --muted: #666;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --card-hover-shadow: 0 16px 35px rgba(0, 0, 0, 0.15);
+      --border-color: #eee;
+    }
+
+    body { 
+      font-family:'Cairo', 'Inter', sans-serif; 
+      background:var(--bg); 
+      color:var(--text); 
+      line-height:1.5; 
+      transition: background .4s, color .4s; 
+    }
+    a { text-decoration:none; color:inherit; }
+    /* المحتوى الرئيسي مرئي الآن */
+    .container { max-width:1200px; margin:0 auto; padding:24px 16px; position: relative; z-index: 10; } 
+
+    /* Night Mode Variables */
+    body.dark {
+      --bg: #0d1117; 
+      --text: #e2e8f0;
+      --accent: #00aaff; /* Brighter accent for dark mode */
+      --card-bg: rgba(20, 25, 30, 0.88);
+      --muted: #a0aec0;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      --card-hover-shadow: 0 16px 35px rgba(0, 0, 0, 0.6);
+      --border-color: #333;
+    }
+
+    /* ------------------------------------- */
+    /* Header & Navigation                   */
+    /* ------------------------------------- */
+    header { 
+        display:flex; align-items:center; justify-content:space-between; gap:16px; 
+        padding:14px 0; position:relative; z-index: 100;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .logo { 
+        font-weight:900; font-size:28px; color:var(--accent); letter-spacing:1px; 
+        position:relative; display:inline-block; overflow:hidden; cursor:pointer; 
+        transition: color .4s;
+    }
+    .logo::before { content:""; position:absolute; top:0; left:-75%; width:50%; height:100%; background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%); transform:skewX(-25deg); animation:sweep 3s infinite; }
+    @keyframes sweep { 0% { left:-75%; } 60% { left:125%; } 100% { left:125%; } }
+
+    .menu-wrapper { position:relative; display:flex; align-items:center; gap:12px; }
+    .menu-toggle, .night-toggle { 
+        font-size:24px; cursor:pointer; color:var(--text); transition:color .4s; 
+        display:inline-flex; align-items:center; justify-content:center; 
+        width:44px; height:44px; border-radius:8px; 
+        background: var(--card-bg); 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .night-toggle[aria-pressed="true"] { color: var(--accent); }
+
+    nav { 
+        display:none; flex-direction:column; background:var(--card-bg); 
+        border-radius:12px; box-shadow:var(--shadow); 
+        position:absolute; top:calc(100% + 10px); left:0; 
+        width:240px; overflow:hidden; z-index:1000;
+        border: 1px solid var(--border-color);
+    }
+    nav a { 
+        padding:12px; color:var(--text); font-weight:600; 
+        border-bottom:1px solid var(--border-color); transition:background .25s,color .25s; 
+    }
+    nav a:hover, nav a:focus { background:var(--accent); color:#fff; outline:none; }
+    .menu-open nav { display:flex; }
+
+    /* ------------------------------------- */
+    /* Sections & Cards                      */
+    /* ------------------------------------- */
+    .section-title { 
+        text-align:center; font-size:30px; font-weight:800; 
+        margin:40px 0 20px; color:var(--text); 
+        transition:color .4s; border-bottom: 2px solid var(--accent);
+        display: inline-block; padding-bottom: 5px;
+    }
+    
+    /* Hero */
+    .hero { 
+        display:flex; flex-direction:column; align-items:center; text-align:center; 
+        padding:60px 12px; border-radius:18px; 
+        background:var(--card-bg); backdrop-filter:blur(10px); 
+        box-shadow:var(--shadow); margin:24px 0; 
+        transition:background .4s, box-shadow .4s; 
+    }
+    .hero h1 { font-size:38px; margin-bottom:8px; font-weight:800; }
+    .hero p { font-size:20px; color:var(--accent); font-weight:700; }
+
+    /* Grid Layouts */
+    .skills-grid, .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-bottom:30px; }
+    
+    /* Cards */
+    .skill-card, .service-card { 
+        background:var(--card-bg); backdrop-filter:blur(10px); 
+        border-radius:14px; padding:20px; 
+        box-shadow:var(--shadow); text-align:center; 
+        border: 1px solid var(--border-color);
+        transition: transform .3s, box-shadow .3s, background .4s, border-color .4s;
+    }
+    .skill-card:hover, .service-card:hover { 
+        transform:translateY(-8px); 
+        box-shadow:var(--card-hover-shadow); 
+        border-color: var(--accent);
+    }
+    .skill-card i { 
+        font-size:36px; margin-bottom:10px; color:var(--accent); 
+        transition:color .4s; 
+    }
+    .skill-title, .service-title { 
+        font-weight:700; margin-bottom:8px; font-size:18px; 
+        color: var(--text);
+    }
+    .service-desc { 
+        color:var(--muted); font-size:15px; line-height:1.5; 
+        transition:color .4s; 
+    }
+
+    /* Portfolio/Links */
+    .more-link { 
+        display:inline-flex; align-items:center; justify-content:center; 
+        gap:10px; margin:8px; padding:12px 24px; border-radius:30px; 
+        background:var(--accent); color:#fff; font-weight:700; font-size:15px; 
+        box-shadow: 0 4px 10px rgba(0, 102, 255, 0.4);
+        transition:background .3s, transform .2s, box-shadow .3s; 
+    }
+    .more-link:hover { background:#0047b3; transform:translateY(-3px); box-shadow: 0 8px 15px rgba(0, 102, 255, 0.6); }
+    .more-link span { width:28px; height:28px; border-radius:50%; background:#fff; color:#000; display:inline-flex; align-items:center; justify-content:center; }
+
+    /* Contact Icons */
+    .contact-icons { display:flex; justify-content:center; gap:20px; margin-top:30px; margin-bottom:20px; }
+    .contact-icons a { 
+        width:48px; height:48px; border-radius:50%; display:flex; 
+        align-items:center; justify-content:center; background:var(--text); 
+        color:var(--bg); font-size:22px; transition:background .3s, color .3s, transform .2s; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .contact-icons a:hover { background:var(--accent); transform:translateY(-2px); box-shadow: 0 6px 15px var(--accent); }
+    body.dark .contact-icons a { background:var(--text); color:var(--bg); }
+    
+    footer { text-align:center; color:var(--muted); font-size:14px; padding:30px 0; border-top: 1px solid var(--border-color); transition:color .4s; }
+
+    .fade-in { opacity:0; transform:translateY(30px); transition:all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .fade-in.show { opacity:1; transform:none; }
+
+    /* ------------------------------------- */
+    /* Contact Form Styles (Integrated)      */
+    /* ------------------------------------- */
+    #az-contact-form { padding:28px 0; box-sizing:border-box; }
+    #az-contact-form .az-card {
+      max-width:720px; width:100%; margin:0 auto; padding:24px;
+      border-radius:18px; box-shadow:var(--shadow);
+      border:1px solid var(--border-color);
+      background:var(--card-bg);
+      backdrop-filter:blur(10px);
+      transition:background .4s, color .4s, border-color .4s;
+    }
+
+    #az-contact-title{ text-align:center; font-weight:800; font-size:20px; color:var(--text); margin:0 0 6px; }
+    #az-contact-sub{ text-align:center; color:var(--muted); font-size:13px; margin:0 0 14px; }
+    .az-form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+    .az-row-full{ grid-column:1 / -1; }
+    .az-label{ display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; color:var(--muted); font-weight:700; font-size:0.95rem; }
+
+    /* Inputs */
+    .az-input, .az-textarea, .az-select{
+      width:100%; padding:12px 14px; border-radius:10px;
+      border:1px solid var(--border-color);
+      background:var(--bg);
+      color:var(--text);
+      font-size:0.98rem;
+      transition:box-shadow .16s, border-color .16s;
+      box-sizing:border-box;
+    }
+    .az-input:focus, .az-textarea:focus, .az-select:focus{
+      outline:none; box-shadow:0 0 0 3px rgba(0, 102, 255, 0.2); border-color:var(--accent);
+    }
+    .az-field-icon{ position:relative; }
+    .az-field-icon i{ position:absolute; top:50%; transform:translateY(-50%); right:12px; font-size:16px; color:var(--muted); pointer-events:none; }
+    .az-input.icon-right, .az-select.icon-right, .az-textarea.icon-right{ padding-right:44px; }
+
+    /* Submit Button */
+    .az-submit-wrap{ display:flex; flex-direction:column; gap:8px; margin-top:20px; }
+    .az-btn{
+      padding:14px 16px; border-radius:12px; border:none; cursor:pointer;
+      font-weight:800; background:var(--accent); color:#fff; font-size:1.05rem;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      transition:transform .14s, box-shadow .14s, opacity .12s, background .4s;
+      box-shadow: 0 4px 10px rgba(0, 102, 255, 0.4);
+    }
+    .az-btn:active{ transform:translateY(1px); }
+    .az-status{ text-align:center; font-weight:700; padding:10px; border-radius:8px; display:none; }
+    .az-status.success{ background:rgba(76,175,80,0.10); color:#4CAF50; }
+    .az-status.error{ background:rgba(255,99,71,0.06); color:#d9534f; }
+
+    /* Responsive */
+    @media (max-width:900px){ .az-form-grid{ grid-template-columns:1fr; } .skills-grid, .services-grid { gap:16px; } }
+    @media (max-width:600px) { .hero h1{ font-size:32px; } .hero p{ font-size:18px; } }
+
+    /* ------------------------------------- */
+    /* Splash Screen Styles (Glassmorphism)  */
+    /* ------------------------------------- */
+    #splash-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        /* خلفية خفيفة جداً لزيادة التركيز على الزجاج */
+        background-color: rgba(0, 0, 0, 0.1); 
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    }
+    #splash-overlay.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .glass-modal { 
+        background: rgba(255, 255, 255, 0.25); /* قاعدة شفافة فاتحة */
+        backdrop-filter: blur(25px); /* التمويه القوي على المحتوى المرئي خلفها */
+        -webkit-backdrop-filter: blur(25px); 
+        
+        border-radius: 20px;
+        padding: 30px;
+        padding-top: 100px; /* زيادة المساحة لإظهار الصورة في الأعلى */
+        max-width: 450px;
+        width: 100%;
+        text-align: center;
+        border: 1px solid var(--accent); /* حدود بلون التمييز */
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        
+        transition: transform 0.4s, opacity 0.4s;
+        position: relative;
+    }
+
+    /* تعديل وضع الليل لتأثير الزجاج */
+    body.dark .glass-modal {
+        background: rgba(20, 25, 30, 0.4); /* قاعدة شفافة داكنة */
+        border: 1px solid var(--accent); 
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* تنسيق الصورة الشخصية */
+    .profile-image-container {
+        width: 120px;
+        height: 120px;
+        margin: -80px auto 20px; /* رفع الصورة للأعلى فوق حدود المودال */
+        border-radius: 50%;
+        overflow: hidden;
+        border: 6px solid var(--card-bg); /* إطار داخلي بلون خلفية الكارت */
+        box-shadow: 0 0 0 4px var(--accent); /* إطار خارجي بلون التمييز */
+        background-color: #eee;
+        transition: border-color .4s, box-shadow .4s;
+    }
+    .profile-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .splash-close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--accent);
+        color: var(--card-bg);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: none;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+        transition: background 0.3s, transform 0.2s, color 0.3s;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .splash-close-btn:hover {
+        background: var(--text);
+        transform: rotate(90deg);
+    }
+
+    .splash-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent);
+        margin-bottom: 8px;
+    }
+    .splash-text {
+        color: var(--text); /* نستخدم لون النص الأساسي هنا */
+        margin-bottom: 20px;
+        font-size: 15px;
+    }
+    .splash-action-btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 102, 255, 0.4);
+        transition: background 0.3s, transform 0.2s;
+    }
+    .splash-action-btn:hover {
+        background: #0047b3;
+        transform: translateY(-2px);
+    }
+
+    /* ------------------------------------- */
+    /* Particle Canvas Styles                */
+    /* ------------------------------------- */
+    #particleCanvas {
+        position: fixed; 
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        display: block; z-index: -1; 
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Canvas for Particle Animation (Background) -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- المحتوى الرئيسي للموقع (مرئي الآن خلف الشاشة الترحيبية) -->
+  <div class="container">
+    <!-- Header -->
+    <header class="fade-in" id="mainHeader">
+      <div class="logo">𝐴𝑙-𝑍𝑎𝑖𝑛</div>
+      <div class="menu-wrapper">
+        <div id="nightToggle" class="night-toggle" role="button" tabindex="0" aria-label="تبديل الوضع" aria-pressed="false">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </div>
+
+        <div class="menu-toggle" id="menuToggle" role="button" tabindex="0" aria-label="قائمة التنقل">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </div>
+
+        <nav id="mainNav">
+          <a href="#hero">الرئيسية | Home</a>
+          <a href="https://al-zain-skills.netlify.app/">المهارات | Skills</a>
+          <a href="https://al-zain-services.netlify.app/">الخدمات | Services</a>
+          <a href="https://al-zain-portfolio.netlify.app">معرض الأعمال | Gallery</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero" class="hero fade-in" tabindex="-1">
+      <h1>Hello I'm Mohamed Khald</h1>
+      <p>Programmer | Graphic Designer</p>
+    </section>
+
+    <!-- Programming Skills -->
+    <section id="skills" class="fade-in">
+      <h2 class="section-title">مهارات | Programming </h2>
+      <div class="skills-grid">
+        <div class="skill-card fade-in"><i class="fab fa-html5"></i><div class="skill-title">HTML</div></div>
+        <div class="skill-card fade-in"><i class="fab fa-css3-alt"></i><div class="skill-title">CSS</div></div>
+        <div class="skill-card fade-in"><i class="fab fa-js"></i><div class="skill-title">JavaScript</div></div>
+        <div class="skill-card fade-in"><i class="fab fa-python"></i><div class="skill-title">Python</div></div>
+      </div>
+    </section>
+
+    <!-- Programming Services -->
+    <section id="services" class="fade-in">
+      <h2 class="section-title">خدمات  | Programming </h2>
+      <div class="services-grid">
+        <div class="service-card fade-in"><div class="service-title">مواقع شخصية</div><div class="service-desc">تصميم وتطوير مواقع بورتفوليو شخصية</div></div>
+        <div class="service-card fade-in"><div class="service-title">مواقع شركات</div><div class="service-desc">بناء مواقع تعريفية للشركات</div></div>
+        <div class="service-card fade-in"><div class="service-title">متاجر إلكترونية</div><div class="service-desc">برمجة متاجر متكاملة لعرض وبيع المنتجات</div></div>
+        <div class="service-card fade-in"><div class="service-title">منصات تعليمية</div><div class="service-desc">تصميم وبرمجة منصات تعليمية تفاعلية لإدارة الدروس والطلاب</div></div>
+      </div>
+    </section>
+
+    <!-- Design Skills -->
+    <section class="fade-in">
+      <h2 class="section-title">مهارات  | Design </h2>
+      <div class="skills-grid">
+        <div class="skill-card fade-in"><i class="fas fa-image"></i><div class="skill-title">Adobe Photoshop</div></div>
+        <div class="skill-card fade-in"><i class="fas fa-pen-nib"></i><div class="skill-title">Adobe Illustrator</div></div>
+        <div class="skill-card fade-in"><i class="fas fa-file-video"></i><div class="skill-title">Adobe Premiere</div></div>
+        <div class="skill-card fade-in"><i class="fas fa-film"></i><div class="skill-title">After Effects</div></div>
+      </div>
+    </section>
+
+    <!-- Design Services -->
+    <section class="fade-in">
+      <h2 class="section-title">خدمات  | Design </h2>
+      <div class="services-grid">
+        <div class="service-card fade-in"><div class="service-title">تصميم الشعارات</div><div class="service-desc">ابتكار شعار مميز يعبر عن الهوية</div></div>
+        <div class="service-card fade-in"><div class="service-title">الهوية البصرية</div><div class="service-desc">ألوان - خطوط - عناصر بصرية متناسقة</div></div>
+        <div class="service-card fade-in"><div class="service-title">تصميمات السوشيال ميديا</div><div class="service-desc">منشورات وإعلانات جذابة</div></div>
+        <div class="service-card fade-in"><div class="service-title">فيديوهات بالذكاء الاصطناعي AI</div><div class="service-desc">تصميم وإنتاج فيديوهات إبداعية باستخدام تقنيات الذكاء الاصطناعي الحديثة</div></div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="fade-in">
+      <h2 class="section-title">الأعمال | Portfolio</h2>
+      <div style="text-align:center">
+        <a class="more-link fade-in" href="https://www.behance.net/mohamedkhald3" target="_blank" rel="noopener noreferrer">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#000">
+            <i class="fab fa-behance"></i>
+          </span>
+          Behance لمشاهدة الأعمال
+        </a>
+        <a class="more-link fade-in" href="https://drive.google.com/drive/folders/1ePoo4X2ZUK7pmHmISchPx4fVvsUJ4Ck2" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-folder" style="margin-left:8px"></i>
+          Google Drive لمشاهدة الأعمال
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-in">
+      <h2 class="section-title">الزين | Contact</h2>
+      
+      <!-- Contact Form -->
+      <section id="az-contact-form" aria-labelledby="az-contact-title">
+        <div class="az-card" role="region" aria-label="Contact form card">
+          <form id="az-form" action="https://formspree.io/f/mnnggnwn" method="POST" novalidate>
+            <div class="az-form-grid" role="group" aria-label="contact fields">
+              <!-- Name -->
+              <div>
+                <label class="az-label" for="az-name"><span>الاسم</span><span>: Name</span></label>
+                <div class="az-field-icon">
+                  <input id="az-name" name="name" class="az-input icon-right" type="text" required>
+                  <i class="fa fa-user" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label class="az-label" for="az-phone"><span>رقم الهاتف</span><span>: Phone Number</span></label>
+                <div class="az-field-icon">
+                  <input id="az-phone" name="phone" class="az-input icon-right" type="tel" required>
+                  <i class="fa fa-phone" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <!-- Order select -->
+              <div>
+                <label class="az-label" for="az-order"><span>الخدمة المطلوبة</span><span>: Order</span></label>
+                <div class="az-field-icon">
+                  <select id="az-order" name="order" class="az-select icon-right" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="Graphic Design">Graphic Design</option>
+                    <option value="Programming">Programming</option>
+                  </select>
+                  <i class="fa fa-clipboard" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <!-- Budget -->
+              <div>
+                <label class="az-label" for="az-budget"><span>الميزانية المتوقعة</span><span>? How much is it</span></label>
+                <div>
+                  <input id="az-budget" name="budget" class="az-input" type="text" placeholder="تحب نشتغل ميزانية في حدود كام ؟">
+                </div>
+              </div>
+
+              <!-- Details (full width) -->
+              <div class="az-row-full">
+                <label class="az-label" for="az-details"><span>التفاصيل</span><span>: Details </span></label>
+                <div class="az-field-icon">
+                  <textarea id="az-details" name="designs" class="az-textarea az-input icon-right" rows="2" required></textarea>
+                  <i class="fa fa-comment" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="az-submit-wrap az-row-full">
+              <button type="submit" class="az-btn" aria-live="polite">
+                <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                Send
+              </button>
+
+              <div id="az-success" class="az-status success" role="status" aria-hidden="true">تم الإرسال إلى الزين</div>
+              <div id="az-error" class="az-status error" role="alert" aria-hidden="true">حدث خطأ أثناء الإرسال</div>
+            </div>
+          </form>
+        </div>
+      </section>
+      
+      <div class="contact-icons fade-in">
+        <a href="https://www.facebook.com/mohamed.khald.781702" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/in/mohamed-khald-09998b331" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/mo7amedkhald" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/201204971416" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </section>
+
+    <footer class="fade-in">© 2025 Mohamed Khald - جميع الحقوق محفوظة</footer>
+  </div> 
+  <!-- End of Main Content -->
+  
+  <!-- 3. شاشة الترحيب بتأثير الزجاج المصنفر (Splash Modal - Glassmorphism) -->
+  <div id="splash-overlay">
+      <div class="glass-modal">
+          <button id="close-btn" aria-label="إغلاق شاشة الترحيب" class="splash-close-btn">
+              &times;
+          </button>
+          
+          <!-- مكان الصورة الشخصية -->
+          <div class="profile-image-container">
+              <!-- ضع رابط صورتك هنا ليتم عرضها كصورة بروفايل بارزة -->
+              <img 
+                  src="mohamed.jpg"
+                  alt="الزين" 
+                  onerror="this.onerror=null; this.src='https://placehold.co/120x120/cccccc/000000?text=MK';"
+              >
+          </div>
+          
+          <div class="text-center">
+              <h2 class="splash-title">أهلاً بك في موقع الزين.</h2>
+              <p class="splash-text">
+                قريبًا هيتم رفع كورسات تعليمية على موقع الزين بإذن الله.
+                <br>
+              الرجاء الدعاء لجدّتي نادية وجدّي سعيد بالرحمة و المغفرة.
+              </p>
+              <button id="action-btn" class="splash-action-btn">
+                  هيا بنا <i 
+                             </i>
+              </button>
+          </div>
+      </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    /* ------------------------------------- */
+    /* PARTICLE ANIMATION LOGIC              */
+    /* ------------------------------------- */
+
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    const particles = [];
+    const particleCount = 70; 
+    const maxDistance = 90;  
+    const repulsionRadius = 80;
+    let mouseX = -1000;
+    let mouseY = -1000;
+
+    const isDarkMode = () => document.body.classList.contains('dark');
+
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.3; // Very slow movement
+            this.vy = (Math.random() - 0.5) * 0.3; 
+            this.radius = Math.random() * 1.5 + 0.5;
+        }
+
+        update() {
+            // Repulsion
+            const dx = this.x - mouseX;
+            const dy = this.y - mouseY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < repulsionRadius) {
+                const angle = Math.atan2(dy, dx);
+                const force = (repulsionRadius - distance) / repulsionRadius;
+                this.x += Math.cos(angle) * force * 2.5; // Slightly stronger push
+                this.y += Math.sin(angle) * force * 2.5; 
+            }
+
+            // Standard velocity
+            this.x += this.vx;
+            this.y += this.vy;
+
+            // Boundary wrap/bounce
+            if (this.x < 0 || this.x > width) {
+                this.vx = -this.vx;
+                this.x = this.x < 0 ? 0 : width;
+            }
+            if (this.y < 0 || this.y > height) {
+                this.vy = -this.vy;
+                this.y = this.y < 0 ? 0 : height;
+            }
+        }
+
+        draw() {
+            // Get base color from CSS variable for dynamic switching
+            const baseColor = isDarkMode() ? '226, 232, 240' : '34, 34, 34'; 
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${baseColor}, ${this.radius / 3.5 * 0.8})`; // Consistent opacity
+            ctx.fill();
+            ctx.closePath();
+        }
+    }
+
+    function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+    }
+
+    function connectParticles() {
+        const baseLineColor = isDarkMode() ? '160, 174, 192' : '102, 102, 102'; // Muted grey
+        for (let i = 0; i < particleCount; i++) {
+            for (let j = i + 1; j < particleCount; j++) {
+                const p1 = particles[i];
+                const p2 = particles[j];
+
+                const dx = p1.x - p2.x;
+                const dy = p1.y - p2.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < maxDistance) {
+                    const opacity = 1 - (distance / maxDistance);
+                    ctx.strokeStyle = `rgba(${baseLineColor}, ${opacity * 0.15})`; // Very faint lines
+                    ctx.lineWidth = 0.5;
+
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.stroke();
+                    ctx.closePath();
+                }
+            }
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        connectParticles();
+
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    function handleMouseMove(e) { mouseX = e.clientX; mouseY = e.clientY; }
+    function handleTouchMove(e) {
+        e.preventDefault();
+        if (e.touches.length > 0) {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        }
+    }
+    function handleTouchEnd() { mouseX = -1000; mouseY = -1000; }
+
+    function initAnimation() {
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        window.addEventListener('mousemove', handleMouseMove);
+        canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+        canvas.addEventListener('touchend', handleTouchEnd);
+        canvas.addEventListener('touchcancel', handleTouchEnd);
+
+        initParticles();
+        animate();
+    }
+
+
+    /* ------------------------------------- */
+    /* SPLASH SCREEN LOGIC (Updated for Glass) */
+    /* ------------------------------------- */
+
+    const splashOverlay = document.getElementById('splash-overlay');
+    const closeBtn = document.getElementById('close-btn');
+    const actionBtn = document.getElementById('action-btn');
+
+    /**
+     * Closes the splash screen and reveals the full, unblurred site content.
+     */
+    function closeSplashScreen() {
+        // 1. Hide the splash overlay (visually fade out)
+        splashOverlay.classList.add('hide');
+        
+        // 2. After the fade-out duration (500ms from CSS transition), remove the element completely 
+        setTimeout(() => {
+            splashOverlay.remove();
+        }, 500); 
+
+        // 3. Trigger the Intersection Observer manually to run fade-in animations
+        const faders = document.querySelectorAll('.fade-in');
+        faders.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight) {
+                el.classList.add('show');
+            }
+        });
+    }
+
+    // Attach event listeners to both close buttons
+    closeBtn.addEventListener('click', closeSplashScreen);
+    actionBtn.addEventListener('click', closeSplashScreen);
+
+
+    /* ------------------------------------- */
+    /* ORIGINAL WEBSITE SCRIPTS (Refined)    */
+    /* ------------------------------------- */
+
+    // Fade-in animation (unchanged)
+    document.addEventListener('DOMContentLoaded', function(){
+      const faders=document.querySelectorAll('.fade-in');
+      const io=new IntersectionObserver((entries,obs)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){e.target.classList.add('show'); obs.unobserve(e.target);}
+        });
+      },{threshold:0.1,rootMargin:"0px 0px -40px 0px"});
+      faders.forEach(el=>io.observe(el));
+    });
+
+    // Menu toggle (unchanged)
+    const menuToggle = document.getElementById('menuToggle');
+    const header = document.getElementById('mainHeader');
+    menuToggle.addEventListener('click',()=>{ header.classList.toggle('menu-open'); });
+    
+    // Close menu when clicking a link (unchanged)
+    document.querySelectorAll('#mainNav a').forEach(link => {
+        link.addEventListener('click', () => {
+            header.classList.remove('menu-open');
+        });
+    });
+
+    // Night mode (unchanged)
+    const nightToggle = document.getElementById('nightToggle');
+    const icon = nightToggle.querySelector('i');
+    function applyTheme(mode){
+      if(mode==='dark'){ 
+        document.body.classList.add('dark'); 
+        icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); 
+        nightToggle.setAttribute('aria-pressed','true'); 
+        localStorage.setItem('theme','dark'); 
+      }
+      else { 
+        document.body.classList.remove('dark'); 
+        icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); 
+        nightToggle.setAttribute('aria-pressed','false'); 
+        localStorage.setItem('theme','light'); 
+      }
+      initParticles(); 
+    }
+
+    nightToggle.addEventListener('click',()=>{
+      applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    // Load saved theme (unchanged)
+    const saved = localStorage.getItem('theme');
+    if(saved){ applyTheme(saved); }
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+    }
+
+
+    // Contact Form Submission (unchanged)
+    (function(){
+      const form = document.getElementById('az-form');
+      const btn = form.querySelector('button[type="submit"]');
+      const successEl = document.getElementById('az-success');
+      const errorEl = document.getElementById('az-error');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        successEl.style.display = 'none';
+        errorEl.style.display = 'none';
+
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        })
+        .then(response => {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          if (response.ok) {
+            successEl.style.display = 'block';
+            successEl.setAttribute('aria-hidden','false');
+            form.reset();
+            setTimeout(() => {
+              successEl.style.display = 'none';
+              successEl.setAttribute('aria-hidden','true');
+            }, 6000);
+          } else {
+            return response.json().then(data => { throw data; });
+          }
+        })
+        .catch(() => {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          errorEl.style.display = 'block';
+          errorEl.setAttribute('aria-hidden','false');
+          setTimeout(() => {
+            errorEl.style.display = 'none';
+            errorEl.setAttribute('aria-hidden','true');
+          }, 6000);
+        });
+      });
+    })();
+
+
+    // تشغيل الرسوم المتحركة بعد تحميل النافذة بالكامل
+    window.onload = initAnimation;
+  </script>
+</body>
+</html>
+
